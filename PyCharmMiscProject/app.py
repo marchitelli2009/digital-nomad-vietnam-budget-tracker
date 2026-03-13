@@ -1,19 +1,34 @@
-Monthly_budget_euro=1000
-Monthly_budget_dong=30000000
-continua = "y"
-while continua == "y":
-    Groceries=input("Welcome to Vietnam! Enter price in dong: ")
-    Monthly_budget_euro=Monthly_budget_euro
-    Euro_price=float(Groceries) * 0.000033
-    Monthly_budget_euro=Monthly_budget_euro - Euro_price
-    Monthly_budget_dong=Monthly_budget_dong - int(Groceries)
+Country=input("Enter your country: USA, Thailand, Malaysia, or Vietnam: ").lower()
 
-    if Monthly_budget_euro <= 0:
-        Monthly_budget_euro=0
-        Monthly_budget_dong=0
-        print("OUT OF BUDGET")
-    print(f"Your budget is {Monthly_budget_euro} euro and {Monthly_budget_dong} dong")
-    continua = input("Want to continue? y/n: ")
+
+if Country == "usa":
+    currency="dollars"
+    tax=0.8511
+elif Country == "thailand":
+    tax=0.03
+    currency="baht"
+elif Country == "malaysia":
+    currency="ringgit"
+    tax=0.22
+elif Country == "vietnam":
+    tax=0.000033
+    currency="dong"
+else :
+    print("Please enter a valid country")
+    exit()
+Monthly_budget=input(f"Hi! Please enter your monthly budget in {currency}: ")
+Monthly_budget=int(Monthly_budget)
+
+continua="y"
+while continua == "y":
+    Expenses=input(f"Please enter your expenses in {currency}: ")
+    Euro_price=float(Expenses)*tax
+    Monthly_budget=int(Monthly_budget)-int(Expenses)
+    print(f"This is your expenses in euro: {Euro_price} euro")
+    print(f"The remaining of your monthly budget is: {Monthly_budget} {currency}")
+    print("-------------------------------------------------------------------------------------------------------------")
+    continua=input("Continue? (y/n): ").lower()
+
 
 
 
