@@ -14,4 +14,4 @@ This tool is designed for Digital Nomads traveling the world. It helps you track
 2. Clone this repository or download the app.py file.
 3. Open your terminal and run:
    ```bash
-   python app.py'''
+   python app.py
